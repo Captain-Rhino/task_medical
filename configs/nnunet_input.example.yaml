@@ -1,0 +1,8 @@
+datalist: prepared/dataset/dataset.json
+dataroot: prepared/dataset
+modality:
+  - MR
+dataset_name_or_id: 701
+nnunet_raw: outputs/nnunet/nnUNet_raw
+nnunet_preprocessed: outputs/nnunet/nnUNet_preprocessed
+nnunet_results: outputs/nnunet/nnUNet_results

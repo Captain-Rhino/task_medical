@@ -1,0 +1,38 @@
+[project]
+name = "task-yixue"
+version = "0.1.0"
+description = "基于 MONAI 的医学影像分割审计与训练脚手架"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "batchgenerators==0.25.2",
+  "matplotlib==3.10.9",
+  "monai==1.5.2",
+  "nibabel==5.4.2",
+  "nnunetv2==2.7.0",
+  "numpy==2.4.6",
+  "pillow==12.2.0",
+  "pydicom==3.0.2",
+  "pyyaml==6.0.3",
+  "simpleitk==2.5.5",
+  "torch==2.12.0",
+  "TotalSegmentator==2.13.0",
+]
+
+[project.scripts]
+audit-raw-dataset = "task_yixue.audit:main"
+build-pseudo-pipeline = "task_yixue.pseudo_pipeline:main"
+build-totalseg-full-audit = "task_yixue.totalseg_full_audit:main"
+build-full-audit-training = "task_yixue.full_audit_training:main"
+run-monai-nnunet = "task_yixue.run_nnunet:main"
+train-monai-unet3d = "task_yixue.train_unet3d:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
